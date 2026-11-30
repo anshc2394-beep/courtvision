@@ -1,20 +1,26 @@
-player = {
-    "name": "Tatum",
-    "team": "BOS",
-    "ppg": 28,
-    "rpg": 8.2,
-    "apg": 4.9
-}
+ppg = [27.1, 30.4, 22.8]
 
-#Prints keys
+total = 0
+for p in ppg:
+    total = total + p
 
-print(player.keys())
+print(f"Total: {total}")
 
-# Prints values
-for k in player:
-    print(player.get(k))
+highest = ppg[0]
+for m in ppg:
+    if m > highest:
+        highest = m
 
-# Prints both
+print(f"Maximum: {highest}")
 
-for key, value in player.items():
-    print(key, value)
+lowest = ppg[0]
+
+for m in ppg:
+    if m < lowest:
+        lowest = m
+
+print(f"Minimum: {lowest}")
+
+avg = total / len(ppg)
+
+print(f"Average: {avg:.1f}")
