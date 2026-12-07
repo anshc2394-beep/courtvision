@@ -1,4 +1,5 @@
-from data import players
+from data import load_players
+import json
 from stats import find_player, top_scorer, team_avg_ppg
 
 
@@ -8,6 +9,14 @@ def print_players(players):
 
 
 def main():
+    try:
+        players = load_players("players.json")
+    except FileNotFoundError:
+        print("Error: players.json file not found.")
+        return  
+    except json.JSONDecodeError:
+        print("Error: players.json file is not a valid JSON.")
+        return
     while True:
         print("==========================")
         print("     COURTVISION NBA      ")
@@ -71,3 +80,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
