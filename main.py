@@ -1,6 +1,6 @@
 from data import load_players
 import json
-from stats import find_player, top_scorer, team_avg_ppg
+from stats import find_player, top_scorer, team_avg_ppg, top_n
 
 
 def print_players(players):
@@ -25,7 +25,8 @@ def main():
         print("2. Search for a player")
         print("3. View top scorer")
         print("4. View team average PPG")
-        print("5. Quit")
+        print("5. View leaderboard")
+        print("6. Quit")
         print("")
 
         choice = input("Enter your choice: ").strip()
@@ -70,8 +71,26 @@ def main():
                 else:
                     print(team_result)
                     break
-
         elif choice == "5":
+            while True:
+                stat = input("Enter statistic (ppg, apg, rpg) or 'back':").strip().lower()
+                if stat == "back":
+                    break
+                num = input("Enter number of top players to display: ").strip()
+                try:
+                    num = int(num)
+                    result = top_n(players, stat, num)
+                except ValueError as e:
+                    print(e)
+                    continue
+                if not result:
+                    print("No players available.")
+                print(f"===== {stat.upper()} LEADERBOARD =====")
+                for rank, p in enumerate(result, start=1):
+                   print(f"{rank}. {p['name']} — {p[stat]}")
+                break
+                
+        elif choice == "6":
             break
 
         else:
