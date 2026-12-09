@@ -32,3 +32,15 @@ def team_avg_ppg(players, team):
     if players_in_team == 0:
         return None
     return round(total_ppg / players_in_team, 2)
+
+def top_n(players, stat, n):
+    valid_stats = ["ppg", "rpg", "apg"]
+    if stat not in valid_stats:
+        raise ValueError(f"Invalid stat. Choose from {valid_stats}.")
+    if not players:
+        return []
+    if n <= 0:
+        return []
+    
+    return sorted(players, key=lambda x: (-x[stat], x["name"]))[:n]
+
