@@ -1,6 +1,6 @@
 from data import load_players
 import json
-from stats import find_player, top_scorer, team_avg_ppg, top_n
+from stats import find_player, top_scorer, team_avg_ppg, top_n, filter_players
 
 
 def print_players(players):
@@ -26,7 +26,8 @@ def main():
         print("3. View top scorer")
         print("4. View team average PPG")
         print("5. View leaderboard")
-        print("6. Quit")
+        print("6. Filter players")
+        print("7. Quit")
         print("")
 
         choice = input("Enter your choice: ").strip()
@@ -89,8 +90,32 @@ def main():
                 for rank, p in enumerate(result, start=1):
                    print(f"{rank}. {p['name']} — {p[stat]}")
                 break
-                
         elif choice == "6":
+            while True:
+                team = input("Enter team (leave blank for any or 'back':)").strip().upper()
+                if team == "BACK":
+                    break
+                if team == "":
+                    team = None
+                ppg = input("Enter minimum PPG (leave blank for any, or 'back':").strip()
+                if ppg.lower() == "back":
+                    break
+                if ppg == "":
+                    ppg = None
+                else:
+                    try:
+                        ppg = float(ppg)
+                    except ValueError:
+                        print("Invalid input. Please enter a valid number.")
+                        continue
+                result = filter_players(players, team, ppg)
+                if not result:
+                    print("No matching players found")
+                else: 
+                    print_players(result)
+                break
+                
+        elif choice == "7":
             break
 
         else:
