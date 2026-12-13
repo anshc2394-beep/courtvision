@@ -44,3 +44,13 @@ def top_n(players, stat, n):
     
     return sorted(players, key=lambda x: (-x[stat], x["name"]))[:n]
 
+
+# Both filters must be optional
+# Booth conditions must pass if both filters are supplied.
+# A threshold of 0 must be recognized as valid
+# Return a new list without modifying the original
+# Do not print anything inside the funtion
+def filter_players(players, team=None, min_ppg=None):
+    result = [p for p in players if (team is None or team == p["team"]) and (min_ppg is None or min_ppg <= p["ppg"])]
+    return result
+
