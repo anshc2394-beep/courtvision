@@ -1,14 +1,18 @@
 from data import load_players
 import json
 from stats import find_player, top_scorer, team_avg_ppg, top_n, filter_players
+# Import Player here even though this menu works with Player objects from other functions.
 from models import Player
 
 
 def print_players(players):
+    """Print each player in a supplied list."""
+    # Player objects are printable because models.py gives Player a __str__ method.
     for p in players:
         print(p)
 
 def main():
+    """Run the CourtVision menu and handle the user's choices."""
     try:
         players = load_players("players.json")
     except FileNotFoundError:
@@ -88,6 +92,7 @@ def main():
                     print("No players available.")
                 print(f"===== {stat.upper()} LEADERBOARD =====")
                 for rank, p in enumerate(result, start=1):
+                   # Read the player's name and selected stat from the Player object.
                    print(f"{rank}. {p.name} — {getattr(p, stat)}")
                 break
         elif choice == "6":
