@@ -1,8 +1,7 @@
 from data import load_players
 import json
 from stats import find_player, top_scorer, team_avg_ppg, top_n, filter_players
-# Import Player here even though this menu works with Player objects from other functions.
-from models import Player
+
 
 
 def print_players(players):
@@ -90,7 +89,8 @@ def main():
                     continue
                 if not result:
                     print("No players available.")
-                print(f"===== {stat.upper()} LEADERBOARD =====")
+                else:
+                    print(f"===== {stat.upper()} LEADERBOARD =====")
                 for rank, p in enumerate(result, start=1):
                    # Read the player's name and selected stat from the Player object.
                    print(f"{rank}. {p.name} — {getattr(p, stat)}")
