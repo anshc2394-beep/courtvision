@@ -1,15 +1,16 @@
-from data import load_players
+from models import Player
 from stats import filter_players, top_n, top_scorer
 
-players = load_players("players.json")
 
 def test_top_scorer():
     # Arrange
     players = [
-        {"name": "Player A", "ppg":20},
-        {"name": "Player B", "ppg": 30}
+        Player("Player A", "G", "AAA", 20, 0, 0),
+        Player("Player B", "F", "BBB", 30, 0, 0),
     ]
 
+    # Act
     result = top_scorer(players)
 
-    assert result["name"] == "Player B"
+    # Assert
+    assert result.name == "Player B"

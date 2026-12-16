@@ -1,12 +1,12 @@
 from data import load_players
 import json
 from stats import find_player, top_scorer, team_avg_ppg, top_n, filter_players
+from models import Player
 
 
 def print_players(players):
     for p in players:
-        print(f"{p['name']} | {p['position']} | {p['team']} | PPG: {p['ppg']} | APG: {p['apg']} | RPG: {p['rpg']}")
-
+        print(p)
 
 def main():
     try:
@@ -88,7 +88,7 @@ def main():
                     print("No players available.")
                 print(f"===== {stat.upper()} LEADERBOARD =====")
                 for rank, p in enumerate(result, start=1):
-                   print(f"{rank}. {p['name']} — {p[stat]}")
+                   print(f"{rank}. {p.name} — {getattr(p, stat)}")
                 break
         elif choice == "6":
             while True:
