@@ -1,6 +1,21 @@
 class Player:
     def __init__(self, name, position, team, ppg, apg, rpg):
         """Create a player and store their basic information and stats."""
+        # Validate each per-game stat so only numeric, non-boolean values are accepted.
+        # Negative scoring, assist, or rebound values are rejected before the player is created.
+        for field, value in [("ppg", ppg), ("apg", apg), ("rpg", rpg)]:
+            if not(isinstance(value, (int, float)) and not isinstance(value, bool)) :
+                raise ValueError(f"{field} must be a number, got {value!r}")
+            
+            if value < 0:
+                raise ValueError(f"{field} cannot be negative, got {value}")
+
+        # Check text fields for string values and reject strings that contain only whitespace.
+        for field, value in [("name", name), ("position", position), ("team", team)]:
+            if not(isinstance(value, str)):
+                raise ValueError(f"{field} must be a string, got {value!r}")
+            if value.strip() == "":
+                raise ValueError(f"{field} must not be empty or must not contain only spaces")
         # Store the player's name for display and searching.
         self.name = name
         # Store the position they play.
@@ -22,6 +37,17 @@ class Player:
     @classmethod
     def from_dict(cls, p):
         """Create a Player object from a dictionary of player data."""
+
+        expected = {"name", "position", "team", "ppg", "apg", "rpg"}
+        actual = set(p.keys())
+
+        # Compare dictionary keys with the required player fields and report any mismatch.
+        missing = expected - actual
+        extra = actual - expected
+        if missing:
+            raise ValueError(f"missing fields: {sorted(missing)}")
+        if extra:
+            raise ValueError(f"Extra fields: {sorted(extra)}")
         # Pass each dictionary value into the Player constructor in the correct order.
         return cls(p["name"], p["position"], p["team"], p["ppg"], p["apg"], p["rpg"])
 
