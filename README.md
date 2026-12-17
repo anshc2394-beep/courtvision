@@ -54,20 +54,44 @@ This project combines my passion for basketball with my interest in software eng
 | HTML, CSS, JavaScript | Frontend development | Planned |
 | Chart.js | Data visualization | Planned |
 | React / Next.js | Advanced frontend development | Planned |
-| Pytest | Automated testing | Planned |
+| Pytest | Automated testing | In use |
 | Docker | Containerization | Planned |
 | scikit-learn | Machine learning | Planned |
 
 ## Project Structure
 
 ```text
-courtvision/
-├── main.py
+courtvision/              # repo root
+├── courtvision/          # application package
+│   ├── __init__.py
+│   ├── main.py           # terminal menu; the only place that catches DataError
+│   ├── data.py           # load_players: reads JSON, raises DataError on bad data
+│   ├── exceptions.py     # DataError
+│   ├── models.py         # Player class with validation
+│   └── stats.py          # search, top scorer, team averages, leaderboards, filters
+├── data/
+│   └── players.json      # sample player data
+├── tests/
+│   ├── test_data.py
+│   ├── test_models.py
+│   └── test_stats.py
+├── NOTES/                # daily learning notes (D1.md, D2.md, ...)
+├── requirements.txt
 ├── README.md
-├── .gitignore
-└── NOTES/
-    └── D1.md
+└── .gitignore
 ```
+
+## Getting Started
+
+Run every command from the repo root.
+
+```bash
+pip install -r requirements.txt   # installs pytest
+python -m courtvision.main        # start the app
+pytest                            # run the tests
+```
+
+If `data/players.json` is missing or invalid, the app prints one error line and exits with code 1.
 
 ## Learning Objectives
 
