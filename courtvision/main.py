@@ -1,6 +1,8 @@
+import sys
 from courtvision.data import load_players
-import json
 from courtvision.stats import find_player, top_scorer, team_avg_ppg, top_n, filter_players
+from courtvision.exceptions import DataError
+
 
 
 
@@ -14,12 +16,9 @@ def main():
     """Run the CourtVision menu and handle the user's choices."""
     try:
         players = load_players("data/players.json")
-    except FileNotFoundError:
-        print("Error: players.json file not found.")
-        return  
-    except json.JSONDecodeError:
-        print("Error: players.json file is not a valid JSON.")
-        return
+    except DataError as err:
+        print(f"Error loading player data: {err}", file=sys.stderr)
+        sys.exit(1)
     while True:
         print("==========================")
         print("     COURTVISION NBA      ")
