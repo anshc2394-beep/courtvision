@@ -1,6 +1,6 @@
-from data import load_players
+from courtvision.data import load_players
 import json
-from stats import find_player, top_scorer, team_avg_ppg, top_n, filter_players
+from courtvision.stats import find_player, top_scorer, team_avg_ppg, top_n, filter_players
 
 
 
@@ -13,7 +13,7 @@ def print_players(players):
 def main():
     """Run the CourtVision menu and handle the user's choices."""
     try:
-        players = load_players("players.json")
+        players = load_players("data/players.json")
     except FileNotFoundError:
         print("Error: players.json file not found.")
         return  

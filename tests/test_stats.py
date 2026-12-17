@@ -1,6 +1,6 @@
 # Bring in Player so test data can use the same objects as the real app.
-from models import Player
-from stats import filter_players, top_n, top_scorer
+from courtvision.models import Player
+from courtvision.stats import top_scorer
 
 
 def test_top_scorer():

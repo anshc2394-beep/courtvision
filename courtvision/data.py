@@ -1,6 +1,6 @@
 import json
 # Bring in Player so JSON records can be converted into player objects.
-from models import Player
+from courtvision.models import Player
 
 def load_players(path):
     """Load player data from a JSON file and turn each entry into a Player."""

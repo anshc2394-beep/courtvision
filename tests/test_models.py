@@ -1,6 +1,6 @@
 import pytest
-from models import Player
-from data import load_players
+from courtvision.models import Player
+from courtvision.data import load_players
 
 good = {"name": "A", "position": "G", "team": "LAL", "ppg": 20, "apg": 5, "rpg": 5}
 
@@ -31,7 +31,7 @@ def test_zero_ppg():
     assert p.ppg == 0
 
 def test_real_file_loads():
-    assert len(load_players("players.json")) == 6
+    assert len(load_players("data/players.json")) == 6
 
 def test_extra_field_rejected():
     d = dict(good)
